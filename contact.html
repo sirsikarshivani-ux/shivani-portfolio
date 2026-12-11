@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Contact page for Shivani Sirsikar - Email, LinkedIn, GitHub, location, and validated message form."
+  />
+  <title>Shivani Sirsikar | Contact</title>
+  <!-- External CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ======================== HEADER & NAVIGATION ======================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Primary Navigation">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-monogram" aria-hidden="true">SS</span>
+          <span>Shivani Sirsikar</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="biodata.html">Bio-data</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================ PAGE BANNER ============================ -->
+  <section class="page-banner">
+    <div class="container">
+      <h1>Contact</h1>
+      <p>
+        Connect with me via email, LinkedIn, or GitHub, or send a message using
+        the form below.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ MAIN CONTENT =========================== -->
+  <main class="container">
+    <div class="contact-grid">
+      <!-- Left Card: Direct Contact Information & Social Links -->
+      <section class="contact-info-card" aria-label="Direct Contact Details">
+        <h2>Contact Information</h2>
+        <p class="section-subheading" style="margin-bottom: 0;">
+          Reach out directly through phone, email, or my developer profiles.
+        </p>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-item-label">Phone</span>
+            <a href="tel:+919483938532" class="contact-item-value">
+              9483938532
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-item-label">Email</span>
+            <a href="mailto:sirsikarshivani@gmail.com" class="contact-item-value">
+              sirsikarshivani@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-item-label">LinkedIn</span>
+            <a
+              href="https://linkedin.com/in/shivani-sirsikar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item-value"
+            >
+              linkedin.com/in/shivani-sirsikar/
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-item-label">GitHub</span>
+            <a
+              href="https://github.com/sirsikarshivani-ux"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item-value"
+            >
+              github.com/sirsikarshivani-ux
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-item-label">Location</span>
+            <span class="contact-item-value">
+              Sirsi, Karnataka
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: Validated Contact Form -->
+      <section class="contact-form-card" aria-label="Contact Form">
+        <h2>Send a Message</h2>
+        <p class="section-subheading" style="margin-bottom: 1.25rem;">
+          All fields are validated using JavaScript before submission.
+        </p>
+
+        <form id="contactForm" novalidate>
+          <!-- Name Field -->
+          <div class="form-group">
+            <label for="contactName">Full Name</label>
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+            <span class="error-message" id="nameError" aria-live="polite"></span>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="contactEmail">Email Address</label>
+            <input
+              type="email"
+              id="contactEmail"
+              name="email"
+              class="form-control"
+              placeholder="Enter your email address"
+              required
+            />
+            <span class="error-message" id="emailError" aria-live="polite"></span>
+          </div>
+
+          <!-- Message Field -->
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              rows="5"
+              class="form-control"
+              placeholder="Write your message here (minimum 10 characters)..."
+              required
+            ></textarea>
+            <span class="error-message" id="messageError" aria-live="polite"></span>
+          </div>
+
+          <!-- Submit & Reset Buttons -->
+          <div class="btn-group" style="margin-top: 0.75rem;">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <button type="reset" class="btn btn-secondary" id="resetFormBtn">
+              Clear Form
+            </button>
+          </div>
+
+          <!-- Form Status Banner -->
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Scroll-to-Top Button -->
+  <button
+    type="button"
+    class="scroll-top-btn"
+    id="scrollTopBtn"
+    aria-label="Scroll back to top"
+    title="Back to top"
+  >
+    &uarr;
+  </button>
+
+  <!-- ============================== FOOTER =============================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Shivani Sirsikar. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery Library (CDN) + Custom Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/jquery-features.js"></script>
+</body>
+</html>

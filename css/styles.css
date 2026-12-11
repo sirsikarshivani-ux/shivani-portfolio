@@ -1,0 +1,1015 @@
+/* ==========================================================================
+   Personal Resume & Bio-data Website - Main Stylesheet
+   Author: Shivani Sirsikar
+   Color Palette: Navy Blue, White, Soft Lavender, Muted Blue
+   ========================================================================== */
+
+/* 1. CSS Variables (Theme Tokens for easy customization)
+   -------------------------------------------------------------------------- */
+:root {
+  --navy-900: #0f2040;       /* Deep navy for headings and primary brand */
+  --navy-800: #17305c;       /* Rich navy for buttons and active accents */
+  --navy-700: #22437a;       /* Hover navy */
+  --muted-blue: #4a638d;     /* Secondary text / subtle labels */
+  --lavender-soft: #eef1fb;  /* Soft lavender section & badge background */
+  --lavender-mid: #dde3f7;   /* Soft lavender border / hover highlight */
+  --lavender-accent: #6c7fd8;/* Muted lavender-blue accent */
+  --bg-page: #f8f9fc;        /* Clean off-white page background */
+  --bg-card: #ffffff;        /* Pure white card surface */
+  --text-main: #1e293b;      /* Dark slate body text for readability */
+  --text-muted: #526077;     /* Muted text for secondary details */
+  --border-light: #e2e8f0;   /* Subtle border color */
+  --success: #15803d;        /* Form validation success */
+  --success-bg: #f0fdf4;
+  --error: #b91c1c;          /* Form validation error */
+  --error-bg: #fef2f2;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(15, 32, 64, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 32, 64, 0.08);
+  --transition: 0.25s ease;
+  --max-width: 1080px;
+}
+
+/* 2. Reset & Base Typography
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--navy-800);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--lavender-accent);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 4rem;
+}
+
+/* 3. Header & Navigation Bar
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--navy-900);
+  letter-spacing: -0.01em;
+}
+
+.brand-monogram {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-links a {
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-links a:hover {
+  background-color: var(--lavender-soft);
+  color: var(--navy-900);
+}
+
+.nav-links a.active {
+  background-color: var(--navy-900);
+  color: #ffffff;
+}
+
+/* Mobile Hamburger Toggle Button */
+.nav-toggle {
+  display: none;
+  background: var(--lavender-soft);
+  border: 1px solid var(--lavender-mid);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  color: var(--navy-900);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background-color var(--transition);
+}
+
+.nav-toggle:hover {
+  background: var(--lavender-mid);
+}
+
+/* 4. Reusable Buttons & Badges
+   -------------------------------------------------------------------------- */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform var(--transition), background-color var(--transition),
+    border-color var(--transition), box-shadow var(--transition),
+    color var(--transition);
+  font-family: inherit;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--navy-900);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--navy-700);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--lavender-soft);
+  color: var(--navy-900);
+  border-color: var(--lavender-mid);
+}
+
+.btn-secondary:hover {
+  background-color: var(--lavender-mid);
+  color: var(--navy-900);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--navy-900);
+  border-color: var(--navy-800);
+}
+
+.btn-outline:hover {
+  background-color: var(--navy-900);
+  color: #ffffff;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.78rem;
+  background-color: var(--lavender-soft);
+  color: var(--navy-900);
+  border: 1px solid var(--lavender-mid);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.tag:hover {
+  background-color: var(--lavender-mid);
+  transform: translateY(-1px);
+}
+
+.placeholder-note {
+  display: inline-block;
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px dashed #f59e0b;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* 5. Page Header Banner (Shared by Resume, Bio-data, Contact)
+   -------------------------------------------------------------------------- */
+.page-banner {
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: #ffffff;
+  padding: 3rem 0;
+  margin-bottom: 2.5rem;
+  border-bottom: 4px solid var(--lavender-accent);
+}
+
+.page-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.page-banner h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.page-banner p {
+  color: #dbe4f5;
+  max-width: 620px;
+  font-size: 1rem;
+}
+
+/* 6. Home Page Hero & Highlights
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding: 4rem 0 3rem;
+  background: linear-gradient(180deg, var(--lavender-soft) 0%, var(--bg-page) 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-photo-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-lg);
+  border: 4px solid #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-kicker {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--navy-800);
+  border: 1px solid var(--lavender-mid);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 800;
+  color: var(--navy-900);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.85rem;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--muted-blue);
+  margin-bottom: 1rem;
+}
+
+.hero-description {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  max-width: 64ch;
+}
+
+/* Home Quick Navigation Cards */
+.section-block {
+  padding: 3rem 0 0;
+}
+
+.section-heading {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  margin-bottom: 0.45rem;
+}
+
+.section-subheading {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--lavender-mid);
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--lavender-soft);
+  color: var(--navy-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1.12rem;
+  color: var(--navy-900);
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.card-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-800);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* 7. Resume Page Layout & Components
+   -------------------------------------------------------------------------- */
+.resume-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.resume-quick-nav a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.38rem 0.8rem;
+  border-radius: 6px;
+  background-color: var(--lavender-soft);
+  color: var(--navy-900);
+}
+
+.resume-quick-nav a:hover {
+  background-color: var(--navy-900);
+  color: #ffffff;
+}
+
+.resume-section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.resume-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--lavender-soft);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.resume-section-header h2 {
+  font-size: 1.25rem;
+  color: var(--navy-900);
+}
+
+/* Education Timeline Items */
+.edu-list {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.edu-item {
+  border-left: 3px solid var(--lavender-accent);
+  padding-left: 1rem;
+}
+
+.edu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.edu-item h3 {
+  font-size: 1.05rem;
+  color: var(--navy-900);
+}
+
+.edu-score {
+  background-color: var(--lavender-soft);
+  color: var(--navy-900);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.edu-institution {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-top: 0.2rem;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.skill-group {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem;
+}
+
+.skill-group h3 {
+  font-size: 0.98rem;
+  color: var(--navy-900);
+  margin-bottom: 0.7rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Project Cards */
+.projects-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project-card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 1.35rem;
+  background-color: var(--bg-page);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  border-color: var(--lavender-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.project-card h3 {
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+
+.project-toggle-btn {
+  background-color: var(--lavender-soft);
+  color: var(--navy-900);
+  border: 1px solid var(--lavender-mid);
+  border-radius: 6px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color var(--transition);
+}
+
+.project-toggle-btn:hover {
+  background-color: var(--lavender-mid);
+}
+
+.project-points {
+  margin-top: 0.6rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.project-points li {
+  margin-bottom: 0.3rem;
+}
+
+/* 8. Bio-data Page Layout & Tables
+   -------------------------------------------------------------------------- */
+.biodata-sheet {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.biodata-block {
+  margin-bottom: 2rem;
+}
+
+.biodata-block:last-child {
+  margin-bottom: 0;
+}
+
+.biodata-block h2 {
+  font-size: 1.18rem;
+  color: var(--navy-900);
+  border-left: 4px solid var(--navy-800);
+  padding-left: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.biodata-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.biodata-table th,
+.biodata-table td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+
+.biodata-table th {
+  width: 32%;
+  color: var(--navy-900);
+  font-weight: 600;
+  background-color: var(--lavender-soft);
+}
+
+.biodata-table td {
+  color: var(--text-main);
+}
+
+.edu-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.edu-table th,
+.edu-table td {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-light);
+  text-align: left;
+}
+
+.edu-table thead th {
+  background-color: var(--navy-900);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.edu-table tbody tr:nth-child(even) {
+  background-color: var(--bg-page);
+}
+
+/* 9. Contact Page Layout & Form Validation
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.contact-info-card,
+.contact-form-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-info-card h2,
+.contact-form-card h2 {
+  font-size: 1.25rem;
+  color: var(--navy-900);
+  margin-bottom: 0.5rem;
+}
+
+.contact-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.contact-item {
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.contact-item-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-blue);
+  margin-bottom: 0.2rem;
+}
+
+.contact-item-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--navy-900);
+  word-break: break-word;
+}
+
+/* Contact Form Fields */
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 0.4rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--lavender-accent);
+  box-shadow: 0 0 0 3px rgba(108, 127, 216, 0.16);
+}
+
+.form-control.is-invalid {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
+.error-message {
+  display: block;
+  color: var(--error);
+  font-size: 0.84rem;
+  margin-top: 0.35rem;
+  min-height: 1.1em;
+}
+
+.form-status {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 500;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #bbf7d0;
+}
+
+.form-status.error {
+  display: block;
+  background-color: var(--error-bg);
+  color: var(--error);
+  border: 1px solid #fecaca;
+}
+
+/* 10. Toast Notification & Scroll-to-Top Button
+   -------------------------------------------------------------------------- */
+.toast-banner {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--navy-900);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-md);
+  z-index: 200;
+  display: none;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--navy-900);
+  color: #ffffff;
+  border: 2px solid var(--lavender-mid);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 150;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.scroll-top-btn:hover {
+  background-color: var(--lavender-accent);
+  transform: translateY(-3px);
+}
+
+/* 11. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--navy-900);
+  color: #dbe4f5;
+  padding: 1.75rem 0;
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #dbe4f5;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* 12. Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-photo-wrapper {
+    justify-content: flex-start;
+  }
+
+  .hero-photo {
+    max-width: 240px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+  }
+
+  .cards-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .biodata-table th,
+  .biodata-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .biodata-table th {
+    padding-bottom: 0.3rem;
+    border-bottom: none;
+  }
+
+  .edu-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* 13. Print Stylesheet (for Download / Print Resume PDF)
+   -------------------------------------------------------------------------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .resume-quick-nav,
+  .scroll-top-btn,
+  .toast-banner,
+  .btn,
+  .project-toggle-btn {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    line-height: 1.45;
+  }
+
+  .page-banner {
+    background: #ffffff !important;
+    color: #0f2040 !important;
+    padding: 0 0 1rem 0;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #0f2040;
+  }
+
+  .page-banner p {
+    color: #334155 !important;
+  }
+
+  .resume-section,
+  .biodata-sheet {
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .project-points {
+    display: block !important;
+  }
+}

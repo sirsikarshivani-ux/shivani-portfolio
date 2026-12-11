@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Personal resume, bio-data, and portfolio website of Shivani Sirsikar, third-year Computer Science and Engineering student."
+  />
+  <title>Shivani Sirsikar | Home</title>
+  <!-- External CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ======================== HEADER & NAVIGATION ======================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Primary Navigation">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-monogram" aria-hidden="true">SS</span>
+          <span>Shivani Sirsikar</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="biodata.html">Bio-data</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================ MAIN CONTENT =========================== -->
+  <main>
+    <!-- Hero / Welcome Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left Column: Personal Introduction -->
+        <div class="hero-content">
+          <span class="hero-kicker">Welcome to My Portfolio</span>
+          <h1 class="hero-title">Hello, I'm Shivani Sirsikar</h1>
+          <p class="hero-subtitle">
+            Third-Year Computer Science &amp; Engineering Student
+          </p>
+          <p class="hero-description">
+            I am currently pursuing my B.E. in Computer Science and Engineering at
+            Moodlakatte Institute of Technology, Kundapura. I am passionate about
+            <strong>software development</strong>, structured
+            <strong>problem-solving</strong>, and building practical
+            <strong>Internet of Things (IoT)</strong> solutions that connect
+            hardware with clean backend systems.
+          </p>
+
+          <!-- Primary Call-to-Action Buttons -->
+          <div class="btn-group">
+            <a href="resume.html" class="btn btn-primary">View Resume</a>
+            <a href="resume.html?print=1" class="btn btn-secondary" id="homeDownloadBtn">
+              Download Resume
+            </a>
+            <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Portrait Photo -->
+        <div class="hero-photo-wrapper">
+          <img
+            src="images/profile.jpg"
+            alt="Portrait of Shivani Sirsikar"
+            class="hero-photo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation Overview Section -->
+    <section class="section-block">
+      <div class="container">
+        <h2 class="section-heading">Explore My Profile</h2>
+        <p class="section-subheading">
+          Navigate through my academic background, technical skills, formal
+          bio-data, and contact details.
+        </p>
+
+        <div class="cards-grid">
+          <!-- Card 1: Resume -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">R</div>
+            <h3>Academic Resume</h3>
+            <p>
+              View my educational milestones, technical and soft skills, and
+              featured projects including Smart Queue Management System and
+              AgriConnect.
+            </p>
+            <a href="resume.html" class="card-link">Open Resume &rarr;</a>
+          </article>
+
+          <!-- Card 2: Bio-data -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">B</div>
+            <h3>Formal Bio-data</h3>
+            <p>
+              Access a clean, structured bio-data sheet presenting my personal
+              summary, educational qualifications, skills, and career objective.
+            </p>
+            <a href="biodata.html" class="card-link">Open Bio-data &rarr;</a>
+          </article>
+
+          <!-- Card 3: Contact -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">C</div>
+            <h3>Contact &amp; Links</h3>
+            <p>
+              Find my email, LinkedIn, and GitHub profile links, or send a
+              message directly through the validated contact form.
+            </p>
+            <a href="contact.html" class="card-link">Go to Contact &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scroll-to-Top Button (Controlled by jQuery) -->
+  <button
+    type="button"
+    class="scroll-top-btn"
+    id="scrollTopBtn"
+    aria-label="Scroll back to top"
+    title="Back to top"
+  >
+    &uarr;
+  </button>
+
+  <!-- ============================== FOOTER =============================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Shivani Sirsikar. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQuery Library (CDN) + Custom Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/jquery-features.js"></script>
+</body>
+</html>
